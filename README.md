@@ -1296,7 +1296,7 @@ Boot logs the same information as one line, followed by any warnings:
 Configuration (see `.env.example`):
 
 - `HEALTH_HOST` — bind address (default `127.0.0.1`; set to `0.0.0.0` for Docker)
-- `HEALTH_PORT` — TCP port (default `8787`; `0` disables)
+- `HEALTH_PORT` — TCP port `0`–`65535` (default `8787`; falls back to `PORT` when unset; `0` disables; partially numeric values are rejected)
 - `HEALTH_STALE_MS` — degraded if no successful poll within this window after the first success (default `90000`; `0` disables)
 - `HEALTH_AUTH_TOKEN` — optional bearer token for all health/metrics routes; an Authorization header over 4096 UTF-8 bytes (including `Bearer `) is rejected with the same empty `401` as any malformed value
 - `ATOM_FEED_ENABLED` — enable the read-only `GET /atom` feed (default `false`)
